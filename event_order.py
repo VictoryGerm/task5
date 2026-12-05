@@ -26,6 +26,16 @@ def process_events(events, lag):
             else:
                 break
 
+    # Финальная обработка
+    temp_list = []
     while heap.size() > 0:
-        top = heap.pop()
-        yield {"id": top[2], "time": top[0]}
+        temp_list.append(heap.pop())
+
+    # Считаем, сколько раз встречается max_time в остатках
+    max_time_count = sum(1 for x in temp_list if x[0] == max_time)
+
+    for item in temp_list:
+        # Пропускаем единственное событие, которое является максимальным
+        if item[0] == max_time and max_time_count == 1:
+            continue
+        yield {"id": item[2], "time": item[0]}
